@@ -1,4 +1,4 @@
-# M346 – Cloud-Loesungen konzipieren und realisieren
+# M346 – Cloud-Lösungen konzipieren und realisieren
 
 Portfolio-Repository von Melvin Jenni.
 
