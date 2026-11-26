@@ -1,0 +1,16 @@
+#cloud-config
+package_update: true
+
+packages:
+  #- neofetch # Neofetch war bis und mit Ubuntu 24.04LTS vorhanden. Ab Ubuntu 26.04LTS wurde es durch fastfetch ersetzt.
+  - fastfetch
+  - tree
+
+write_files:
+  - path: /home/ubuntu/begruessung.txt
+    content: |
+      Diese Datei wurde von cloud-init erstellt.
+      Niemand hat sie von Hand angelegt.
+
+runcmd:
+  - echo "Installation abgeschlossen am $(date)" >> /home/ubuntu/begruessung.txt

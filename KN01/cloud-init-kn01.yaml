@@ -1,0 +1,31 @@
+#cloud-config
+# ^ Pflichtzeile: ohne "#cloud-config" ignoriert cloud-init die ganze Datei
+
+users: # Benutzer, die beim ersten Boot angelegt werden
+  - default # Standardbenutzer "ubuntu" behalten (sonst geht "multipass shell" nicht mehr)
+  - name: melvin # zusätzlicher Benutzer mit meinem Vornamen
+    groups: sudo # Mitglied der Gruppe "sudo"
+    sudo: ALL=(ALL) NOPASSWD:ALL # alle Befehle mit sudo ohne Passwort erlaubt
+    shell: /bin/bash # Bash als Login-Shell
+
+package_update: true # vor der Installation "apt update" ausführen
+
+packages: # Pakete, die per apt installiert werden
+  #- neofetch # Neofetch war bis und mit Ubuntu 24.04LTS vorhanden. Ab Ubuntu 26.04LTS wurde es durch fastfetch ersetzt.
+  - fastfetch # Systeminfo-Anzeige (aus der Basis-Datei)
+  - tree # Verzeichnisbaum anzeigen (aus der Basis-Datei)
+  - ncdu # mein Zusatzpaket: zeigt die Speicherbelegung der Disk an
+
+write_files: # Dateien, die cloud-init mit festem Inhalt anlegt
+  - path: /home/ubuntu/begruessung.txt # Datei aus der Basis-Datei
+    content: | # mehrzeiliger Text, die folgenden Zeilen sind der Dateiinhalt
+      Diese Datei wurde von cloud-init erstellt.
+      Niemand hat sie von Hand angelegt.
+  - path: /etc/motd # meine eigene Datei: Text, der beim Login angezeigt wird
+    content: | # mehrzeiliger Text, die folgenden zwei Zeilen sind der Dateiinhalt
+      Willkommen auf kn01v2 - eingerichtet mit cloud-init.
+      Verantwortlich: Melvin Jenni
+
+runcmd: # Befehle, die einmal am Ende des ersten Boots als root laufen
+  - echo "Installation abgeschlossen am $(date)" >> /home/ubuntu/begruessung.txt # aus der Basis-Datei: Datum anhängen
+  - echo "Bereitgestellt am $(date)" > /home/melvin/bereitgestellt.txt # mein Befehl: Datei mit Datum im Home von melvin

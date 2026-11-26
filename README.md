@@ -4,7 +4,7 @@ Portfolio-Repository von Melvin Jenni.
 
 | KN | Thema | Status |
 |---|---|---|
-| [KN01](KN01/README.md) | Virtualisierung & erste automatisierte VM (cloud-init) | in Arbeit |
+| [KN01](KN01/README.md) | Virtualisierung & erste automatisierte VM (cloud-init) | abgegeben |
 | [KN02](KN02/README.md) | | offen |
 | [KN03](KN03/README.md) | | offen |
 | [KN04](KN04/README.md) | | offen |
