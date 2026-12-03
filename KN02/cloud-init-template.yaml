@@ -1,0 +1,17 @@
+#cloud-config
+# ^ Pflichtzeile: ohne sie ignoriert cloud-init die ganze Datei
+
+users: # Benutzer, die beim ersten Boot angelegt werden
+  - default # Standardbenutzer "ubuntu" behalten
+  - name: melvin # mein Benutzer
+    groups: sudo # Mitglied der Gruppe "sudo"
+    sudo: ALL=(ALL) NOPASSWD:ALL # sudo ohne Passwort
+    shell: /bin/bash # Bash als Shell
+    ssh_authorized_keys: # öffentliche Schlüssel, die sich als melvin anmelden dürfen
+      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDN3CpkEB3ciCMhCibf7c1ynw2a1qC+c0g+YkB4bdgx7JCQUEU5zhkjron3wC7GAGWgCED8YqqaqHYiipbSlmqzWV2QgZ3sRidlRMOVbd+dEptd2W0GrDPlw1sBTcVvmckS79ZlxQ0AD8fpzVXAJcNZbdu84cEnm3Q02kq1iqNu2paH8hC/iFZzAqnmbrcEtHc2CYQrPkH2r/A/aNzHufw0RRFQsJ3D3b4CX4FM88BB/frLD/ksVquXISJBOJQ134hPmosEzwd9H5lJPMXSUnF2FVbbyJWWJryGW/9rfKklkECJn/f4gOaX4Z1eF9nzjP17BbV/mCoYtApu/EdKDp+5 # mein Schlüssel (melvin1)
+      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDXh9lICWqv0xmJb6+HDqk8TG/KeAajklBylQK2ftXWY3sjElPBBHONuIxLLc7xlpzXkMl64ebSu/hw698fQtB2z6DNKDRXJo4HyRl00qjtUkmCiajyBDcALlEQv2zxTxlzZJB1ecgton9nacC7Lt3BOCAzegpkv4jnafXfEU4wV/xNyyORYb4LyHjBsro5PtSvuNPJlMR9ROFknl/vo1yEQiNznUMttc2nkXXvS9iVJCm3vWIZr19fhmvfWvoyDIKcku2uegbi8dtKc7+L99kexNGqwhnTMDQqN45Q2jn8msXUPKNUGQvavw6fT5NRmyk5+dNrlKS7hM1FT58GkAa5 pangri # Schlüssel meiner Lehrperson (Pangri)
+
+ssh_pwauth: false # kein SSH-Login mit Passwort, nur mit Schlüssel
+disable_root: true # kein SSH-Login als root
+
+package_update: true # beim ersten Boot "apt update" ausführen
